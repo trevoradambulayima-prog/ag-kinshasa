@@ -22,7 +22,8 @@ function lireOptions() {
 
 // ---------- carte ----------
 const map = $('map'), ctx = map.getContext('2d');
-const css = n => getComputedStyle(document.body).getPropertyValue(n).trim() || '#000';
+const sonde = document.createElement('span'); sonde.hidden = true; document.body.append(sonde);
+const css = n => { sonde.style.color = `var(${n})`; return getComputedStyle(sonde).color; };
 function dessiner() {
   const dpr = devicePixelRatio || 1, W = map.clientWidth, H = map.clientHeight;
   if (!W) return;
@@ -33,7 +34,7 @@ function dessiner() {
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const s = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
   const ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
-  const P = villes.map((c, i) => [ox + (xs[i] - x0) * s, oy + (y1 - ys[i]) * s]);
+  const P = villes.map((c, i) => [ox + (xs[i] - x0) * s, oy + (ys[i] - y0) * s]);
   const t = ag.meilleur.t, blue = css('--blue'), red = css('--red'), ink = css('--ink');
   ctx.lineWidth = 2.5; ctx.strokeStyle = blue; ctx.lineJoin = 'round'; ctx.beginPath();
   t.forEach((v, i) => i ? ctx.lineTo(...P[v]) : ctx.moveTo(...P[v])); ctx.closePath(); ctx.stroke();
@@ -66,7 +67,8 @@ function majStats() {
   $('sGen').textContent = ag.gen.toLocaleString('fr-FR');
   $('sBest').textContent = ag.meilleur.d.toFixed(1);
   $('sInit').textContent = ag.initial.toFixed(1);
-  $('sGain').textContent = '−' + ((1 - ag.meilleur.d / ag.initial) * 100).toFixed(0) + ' %';
+  const g = Math.round((1 - ag.meilleur.d / ag.initial) * 100);
+  $('sGain').textContent = (g > 0 ? '−' : '') + g + ' %';
   $('sStag').textContent = ag.stag > 0
     ? `Aucune amélioration depuis ${ag.stag} générations.`
     : 'Évolution de la meilleure distance par génération.';
