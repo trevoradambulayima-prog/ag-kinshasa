@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithme génétique Kinshasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Algorithme génétique : le plus court circuit des communes de Kinshasa</h1>
+  <p>Chaque individu est un ordre de visite des communes. À chaque génération, les meilleurs circuits se croisent et mutent, et le trajet raccourcit sous vos yeux.</p>
+</header>
+
+<section class="wrap main">
+  <div>
+    <div class="carte"><canvas id="map" aria-label="Carte des communes et meilleur circuit"></canvas></div>
+    <p class="note">Coordonnées approximatives des centres de communes ; distances à vol d'oiseau (formule de Haversine).</p>
+  </div>
+  <div class="side">
+    <div class="stats">
+      <div class="stat"><b id="sGen">0</b><span>génération</span></div>
+      <div class="stat best"><b id="sBest">–</b><span>meilleur circuit (km)</span></div>
+      <div class="stat"><b id="sInit">–</b><span>meilleur au départ (km)</span></div>
+      <div class="stat gain"><b id="sGain">–</b><span>amélioration</span></div>
+    </div>
+    <div class="btns">
+      <button id="bGo" class="pri">Démarrer</button>
+      <button id="bReset">Réinitialiser</button>
+      <button id="bCopy">Copier le moteur AG</button>
+    </div>
+    <div class="ctl">
+      <label><span class="row">Taille de la population <output id="oPop">150</output></span>
+        <input type="range" id="rPop" min="20" max="600" step="10" value="150"></label>
+      <label><span class="row">Taux de mutation <output id="oMut">3 %</output></span>
+        <input type="range" id="rMut" min="0" max="30" step="1" value="3"></label>
+      <label><span class="row">Taille du tournoi <output id="oTour">5</output></span>
+        <input type="range" id="rTour" min="2" max="15" step="1" value="5"></label>
+      <label><span class="row">Vitesse (générations par image) <output id="oVit">5</output></span>
+        <input type="range" id="rVit" min="1" max="60" step="1" value="5"></label>
+      <label class="chk"><input type="checkbox" id="cEst" checked> Inclure N'sele et Maluku (communes de l'Est)</label>
+    </div>
+    <div>
+      <canvas id="chart" aria-label="Évolution de la meilleure distance"></canvas>
+      <p class="note" id="sStag">Évolution de la meilleure distance par génération.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Comment fonctionne le moteur</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<footer class="wrap">Moteur génétique en JavaScript pur, sans bibliothèque. La classe <code>AG</code> est indépendante de l'affichage et réutilisable pour d'autres problèmes de tournée.</footer>
+
+<script src="ag.js"></script>
+<script src="communes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
